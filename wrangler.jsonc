@@ -1,0 +1,39 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "royal-scene-ccd4",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-03",
+	"assets": {
+		// The path to the directory containing the `index.html` file to be served at `/`
+		"directory": "./public"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	/**
+	 * Preserve variables and VPC bindings configured in the Cloudflare Dashboard
+	 * when deploying automatically via Git integration (Workers Builds).
+	 *
+	 * Configure in Cloudflare Dashboard -> Worker -> Settings:
+	 * - Bindings: Add a VPC Network binding named `PRINTER_VPC`
+	 * - Variables and Secrets: `PRINTER_HOST`, `PRINTER_PORT` (default 9100), `PRINT_TOKEN` (recommended)
+	 */
+	"keep_vars": true,
+	"unsafe": {
+		"metadata": {
+			"keep_bindings": [
+				"plain_text",
+				"json",
+				"secret_text",
+				"secret_key",
+				"vpc_network",
+				"vpc_service"
+			]
+		}
+	}
+}
