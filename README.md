@@ -1,4 +1,4 @@
-# Cloudflare Workers VPC 在线打印服务（9100 端口）
+# AirSpool — Cloudflare Workers VPC 在线打印服务（9100 端口）
 
 基于 Cloudflare Workers + **Workers VPC Network** 实现的轻量级在线打印服务，通过 Raw TCP（`9100` 端口 / AppSocket / JetDirect）将文本、ESC/POS、ZPL、PCL、PostScript 或原始二进制打印文件发送到内网打印机。
 
